@@ -1,8 +1,22 @@
 name,theme,years,access,description,link,fonte,sample
-Acidentes por animais peçonhentos,Agravos de notificação,2020 – 2024,Aberto,Notificações individualizadas de acidentes causados por animais peçonhentos no Brasil,,DATASUS,
-Hanseniase,Doenças infecciosas,2020 – 2026,Aberto,Notificações individualizadas de casos de hanseníase,,DATASUS,
-Tuberculse,Doenças infecciosas,2020 – 2024,Aberto,Notificações individualizadas de casos de tuberculose,,DATASUS,
-Violência ,Agravos de notificação,2020 – 2024,Aberto,Notificações individualizadas de casos suspeito ou confirmado de violência interpessoal ou autoprovocada,,DATASUS,
+Dengue,Arboviroses,2000 – 2024,Aberto,Notificações individualizadas de casos de dengue no Brasil (SINAN),,DATASUS,deng_sample.csv
+Febre de Chikungunya,Arboviroses,2014 – 2025,Aberto,Notificações individualizadas de casos de febre de chikungunya no Brasil (SINAN),,DATASUS,chik_sample.csv
+Zika Vírus,Arboviroses,2015 – 2025,Aberto,Notificações individualizadas de casos de doença aguda pelo vírus Zika no Brasil (SINAN),,DATASUS,zika_sample.csv
+Tuberculose,Doenças infecciosas,2001 – 2019,Aberto,Notificações individualizadas de casos de tuberculose no Brasil (SINAN),,DATASUS,tube_sample.csv
+Meningite,Doenças infecciosas,2007 – 2022,Aberto,Notificações individualizadas de casos de meningite no Brasil (SINAN),,DATASUS,meni_sample.csv
+Hepatites Virais,Doenças infecciosas,,Aberto,Notificações individualizadas de casos de hepatites virais no Brasil (SINAN),,DATASUS,hepa_sample.csv
+Hanseníase,Doenças tropicais negligenciadas,2001 – 2023,Aberto,Notificações individualizadas de casos de hanseníase no Brasil (SINAN),,DATASUS,hans_sample.csv
+Esquistossomose,Doenças tropicais negligenciadas,2007 – 2022,Aberto,Notificações individualizadas de casos de esquistossomose no Brasil (SINAN),,DATASUS,esqu_sample.csv
+Leishmaniose Visceral,Doenças tropicais negligenciadas,2000 – 2024,Aberto,Notificações individualizadas de casos de leishmaniose visceral no Brasil (SINAN),,DATASUS,leiv_sample.csv
+Leishmaniose Tegumentar Americana,Doenças tropicais negligenciadas,2000 – 2024,Aberto,Notificações individualizadas de casos de leishmaniose tegumentar americana no Brasil (SINAN),,DATASUS,ltan_sample.csv
+Leptospirose,Zoonoses,2000 – 2024,Aberto,Notificações individualizadas de casos de leptospirose no Brasil (SINAN),,DATASUS,lept_sample.csv
+Febre Maculosa,Zoonoses,2007 – 2021,Aberto,Notificações individualizadas de casos de febre maculosa no Brasil (SINAN),,DATASUS,fmac_sample.csv
+Sífilis Congênita,Transmissão vertical,,Aberto,Notificações individualizadas de casos de sífilis congênita no Brasil (SINAN),,DATASUS,sifc_sample.csv
+Toxoplasmose Congênita,Transmissão vertical,2019 – 2023,Aberto,Notificações individualizadas de casos de toxoplasmose congênita no Brasil (SINAN),,DATASUS,toxc_sample.csv
+Toxoplasmose Gestacional,Transmissão vertical,2019 – 2023,Aberto,Notificações individualizadas de casos de toxoplasmose gestacional no Brasil (SINAN),,DATASUS,toxg_sample.csv
+Acidente por Animais Peçonhentos,Causas externas,2007 – 2022,Aberto,Notificações individualizadas de acidentes causados por animais peçonhentos no Brasil (SINAN),,DATASUS,anim_sample.csv
+Intoxicação Exógena,Causas externas,2006 – 2022,Aberto,Notificações individualizadas de casos de intoxicação exógena no Brasil (SINAN),,DATASUS,iexo_sample.csv
+"Violência Doméstica, Sexual e/ou Outras Violências",Causas externas,2009 – 2024,Aberto,Notificações individualizadas de casos suspeitos ou confirmados de violência interpessoal ou autoprovocada no Brasil (SINAN),,DATASUS,viol_sample.csv
 Nutrição,Informação nutricional,2015 – 2023,Aberto,Microdados do SISVAN,,DATASUS,sisvan_sample.csv
 Temperatura,Clima,1980 – 2026 ,Aberto,Média mensal da tempatura para os municipios brasileiros,,ERA5,temp_sample.csv
 Pluviosidade,Clima,1980 – 2026 ,Aberto,Média mensal da pluviosidade para os municipios brasileiros,,CHIRPS,rainfall_sample.csv

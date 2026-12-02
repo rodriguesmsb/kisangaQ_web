@@ -3,7 +3,7 @@
 #
 # Estrutura:
 #   mod_home_ui()     → Hero banner + seção "Sobre" + notícias + instituições
-#   mod_home_server() → Lê data/news.csv e monta o carrossel Bootstrap 5
+#   mod_home_server() → Lê as notícias em data/news/*/index.html e monta o carrossel Bootstrap 5
 #
 # Lógica do carrossel:
 #   - As notícias são agrupadas em slides de 2 cards, empilhados no celular
@@ -14,6 +14,7 @@
 mod_home_ui <- function(id) {
   # Cria namespace para evitar conflito de IDs entre módulos
   ns <- NS(id)
+  register_news_resource_path()
 
   # A coluna ocupa a altura disponível e mantém as instituições no rodapé.
   div(class = "home-page",
@@ -87,23 +88,68 @@ mod_home_ui <- function(id) {
   )
 }
 
-# O servidor lê o CSV e constrói o carrossel Bootstrap 5 com grupos de 2 cards
+# ── Notícias ────────────────────────────────────────────────────────────────
+# Cada notícia é uma subpasta de data/news com um index.html (mesmo padrão das
+# histórias em data/stories). Do index.html são lidos:
+#   <h1>                         → título do card
+#   <time datetime="AAAA-MM-DD"> → data exibida no card
+#   <meta name="description">    → resumo exibido no card
+# As pastas são ordenadas pelo nome em ordem decrescente, então a notícia mais
+# recente deve ter o maior prefixo numérico (01_, 02_, ...).
+
+news_dir <- "data/news"
+
+register_news_resource_path <- function() {
+  if (dir.exists(news_dir) && !"news" %in% names(shiny::resourcePaths())) {
+    shiny::addResourcePath("news", normalizePath(news_dir, winslash = "/"))
+  }
+}
+
+# Primeiro trecho do HTML que casa com o padrão, ou "" se não houver
+first_match <- function(html, pattern) {
+  m <- regmatches(html, regexec(pattern, html, perl = TRUE))[[1]]
+  if (length(m) < 2) "" else trimws(gsub("<[^>]+>", "", m[2], perl = TRUE))
+}
+
+read_news_meta <- function(index_html) {
+  html <- paste(readLines(index_html, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  iso  <- first_match(html, '(?is)<time[^>]*datetime="([^"]+)"')
+  date <- if (nzchar(iso)) format(as.Date(iso), "%d/%m/%Y") else ""
+  c(
+    title   = first_match(html, "(?is)<h1[^>]*>(.*?)</h1>"),
+    date    = date,
+    summary = first_match(html, '(?is)<meta\\s+name="description"\\s+content="([^"]*)"')
+  )
+}
+
+list_news <- function() {
+  empty <- data.frame(title = character(0), date = character(0),
+                      summary = character(0), href = character(0))
+  if (!dir.exists(news_dir)) return(empty)
+
+  folders <- sort(list.dirs(news_dir, full.names = FALSE, recursive = FALSE),
+                  decreasing = TRUE)
+  folders <- folders[file.exists(file.path(news_dir, folders, "index.html"))]
+  if (length(folders) == 0) return(empty)
+
+  meta <- t(vapply(file.path(news_dir, folders, "index.html"),
+                   read_news_meta, character(3)))
+  data.frame(
+    title   = unname(meta[, "title"]),
+    date    = unname(meta[, "date"]),
+    summary = unname(meta[, "summary"]),
+    href    = paste0("news/", folders, "/index.html"),
+    stringsAsFactors = FALSE
+  )
+}
+
+# O servidor lê data/news e constrói o carrossel Bootstrap 5 com grupos de 2 cards
 mod_home_server <- function(id) {
   moduleServer(id, function(input, output, session) {
 
-    # Lê o arquivo de notícias; retorna data frame vazio se não existir
-    news <- reactive({
-      path <- "data/news.csv"
-      if (file.exists(path)) {
-        read.csv(path, stringsAsFactors = FALSE, encoding = "UTF-8")
-      } else {
-        data.frame(title = character(0), date = character(0), body = character(0))
-      }
-    })
-
     output$news_carousel <- renderUI({
-      
-      df <- news()
+      register_news_resource_path()
+      df <- list_news()
       if (nrow(df) == 0) return(p("Nenhuma notícia disponível."))
 
  
@@ -122,10 +168,17 @@ mod_home_server <- function(id) {
           div(class = "col-12 col-md-6",
             div(class = "card h-100 news-card",
               div(class = "card-header", df$title[i]),
-              div(class = "card-body",
-                tags$p(class = "text-muted small", df$date[i]),
-                # Exibe "(sem conteúdo)" se o campo body estiver vazio
-                tags$p(if (nzchar(trimws(df$body[i]))) df$body[i] else tags$em("(sem conteúdo)"))
+              div(class = "card-body d-flex flex-column",
+                if (nzchar(df$date[i])) tags$p(class = "text-muted small", df$date[i]),
+                if (nzchar(df$summary[i])) tags$p(df$summary[i]),
+                # Abre a notícia completa (data/news/<pasta>/index.html) em nova aba
+                tags$a(
+                  class  = "news-read-more mt-auto",
+                  href   = df$href[i],
+                  target = "_blank",
+                  rel    = "noopener noreferrer",
+                  "Leia mais"
+                )
               )
             )
           )

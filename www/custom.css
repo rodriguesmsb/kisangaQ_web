@@ -237,6 +237,34 @@ hr {
   height: 100%;
 }
 
+/* Link "Leia mais" no rodapé do card; altura mínima de 44px para toque */
+.news-read-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #C8731A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.news-read-more::after {
+  content: "→";
+  margin-left: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.news-read-more:hover,
+.news-read-more:focus {
+  color: #8f4410;
+  text-decoration: underline;
+}
+
+.news-read-more:hover::after,
+.news-read-more:focus::after {
+  transform: translateX(3px);
+}
+
 /* As bolinhas ficam abaixo dos cards, não sobrepostas */
 #newsCarousel .carousel-indicators {
   position: static;
